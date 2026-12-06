@@ -64,7 +64,11 @@ nospoof_timeout_seconds = 30
 cloak_prefix = dru
 cloak_key =
 
-# Authorized WebIRC gateways.
+# Authorized WebIRC gateways: actual TCP source IP and shared secret.
+# For webircgateway, set webirc = "change-me" to match the secret below.
+# An empty webirc setting disables WEBIRC and hides the end-user IP from
+# ScratchIRCd. Traditional and extended WEBIRC syntax are accepted;
+# optional connection flags are ignored and do not change TLS state.
 # Syntax: webirc_gateway = <gateway source IP> <shared secret>
 # Use the actual TCP source IP of the gateway, not the browser user's IP.
 # For webircgateway, set webirc = "change-me" in the corresponding upstream
@@ -141,6 +145,11 @@ nickserv_mail_requests_per_ip = 5
 nickserv_mail_window_seconds = 900
 nickserv_mail_global_per_minute = 60
 
+# Verification/reset code attempt throttles, by real client IP and account.
+nickserv_code_attempts_per_ip = 5
+nickserv_code_attempts_per_account = 5
+nickserv_code_attempt_window_seconds = 600
+
 # Argon2 password hashing/verification is intentionally expensive, so all
 # client-triggered Argon2 work shares bounded per-IP and global budgets.
 # Setting a limit to 0 disables only that layer of the fair-share policy.
@@ -159,3 +168,14 @@ netadmin_name =
 netadmin_password_hash =
 netadmin_hostmask = *!*@*
 netadmin_vhost =
+
+# Optional command aliases (up to 64). Built-in commands take precedence.
+# Each alias forwards its arguments as a PRIVMSG to the target nickname.
+# The target must be registered, identified to the specified NickServ
+# account, and currently authenticated as an IRC operator or network admin.
+# Otherwise numeric 440 (ERR_SERVICESDOWN) is returned.
+# Alias definitions reload on successful REHASH.
+# alias Trivia {
+#     target = TriviaBot
+#     account = trivia-service
+# }
