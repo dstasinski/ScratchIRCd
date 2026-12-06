@@ -65,6 +65,14 @@ cloak_prefix = dru
 cloak_key =
 
 # Authorized WebIRC gateways.
+# Syntax: webirc_gateway = <gateway source IP> <shared secret>
+# Use the actual TCP source IP of the gateway, not the browser user's IP.
+# For webircgateway, set webirc = "change-me" in the corresponding upstream
+# configuration to match the shared secret below. Use a strong private secret
+# in production. An empty webirc setting disables WEBIRC identity forwarding.
+# Both traditional four-parameter WEBIRC and IRCv3 WEBIRC with optional
+# trailing connection options are accepted. Optional flags are currently
+# ignored and do not alter TLS state or grant privileges.
 # webirc_gateway = 127.0.0.1 change-me
 # webirc_gateway = 2001:db8::10 another-secret
 
