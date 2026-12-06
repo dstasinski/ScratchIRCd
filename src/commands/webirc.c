@@ -77,8 +77,10 @@ CommandResult command_webirc(Server *server, Client *client, char *params) {
     gateway_name = strtok(NULL, " ");
     supplied_host = strtok(NULL, " ");
     supplied_ip = strtok(NULL, " ");
+    /* IRCv3 WEBIRC permits optional trailing connection options. Ignore
+     * them for now; they must not grant privileges or change TLS state. */
     if (password == NULL || gateway_name == NULL || supplied_host == NULL ||
-        supplied_ip == NULL || strtok(NULL, " ") != NULL ||
+        supplied_ip == NULL ||
         strlen(gateway_name) > IRCD_WEBIRC_GATEWAY_NAME_MAX ||
         strlen(supplied_host) > IRC_HOST_MAX) {
         snotice_broadcast(server, SNOTICE_WEBIRC,
