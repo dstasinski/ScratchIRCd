@@ -66,7 +66,7 @@ def main():
         proc=subprocess.Popen([binary,conf],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True);trusted=observer=limited=rejected=silent=None
         try:
             wait_listen(port,proc);trusted=IRCClient(socket.create_connection(("127.0.0.1",port),timeout=3))
-            trusted.send("WEBIRC gateway-secret web.example supplied.example 203.0.113.9");trusted.send("NICK webuser");trusted.send("USER webuser 0 * :Web User")
+            trusted.send("WEBIRC gateway-secret web.example supplied.example 203.0.113.9 :secure remote-port=54321");trusted.send("NICK webuser");trusted.send("USER webuser 0 * :Web User")
             lines=trusted.expect("PING :")
             ping=next(line for line in lines if line.startswith("PING :"));cookie=ping.split(":",1)[1]
             before_pong=trusted.collect()
@@ -229,7 +229,7 @@ def main():
             trusted.send("STATS u")
             stats=trusted.expect(" 219 webuser u :End of /STATS report")
             assert any(" 242 webuser :Server Up " in line for line in stats),stats
-            rejected=IRCClient(socket.create_connection(("127.0.0.1",port),timeout=3));rejected.send("WEBIRC wrong-password web.example supplied.example 198.51.100.5");rejected.expect("Unauthorized WEBIRC gateway")
+            rejected=IRCClient(socket.create_connection(("127.0.0.1",port),timeout=3));rejected.send("WEBIRC wrong-password web.example supplied.example 198.51.100.5 :secure remote-port=54321");rejected.expect("Unauthorized WEBIRC gateway")
             silent=IRCClient(socket.create_connection(("127.0.0.1",port),timeout=3));silent.send("NICK silentuser");silent.expect("PING :")
             silent.expect("No-spoof PING timeout",duration=8)
         finally:
